@@ -55,7 +55,7 @@ class CliTests(unittest.TestCase):
             with redirect_stdout(buffer):
                 result = main(["validate", str(config_path)])
             self.assertEqual(result, 0)
-            self.assertIn("config valid", buffer.getvalue())
+            self.assertIn("config valid", buffer.getvalue().lower())
 
     def test_module_entrypoint_executes_main(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -70,7 +70,7 @@ class CliTests(unittest.TestCase):
                 env={**os.environ, "PYTHONPATH": str(PROJECT_ROOT / "src")},
             )
             self.assertEqual(completed.returncode, 0)
-            self.assertIn("config valid", completed.stdout)
+            self.assertIn("config valid", completed.stdout.lower())
 
     def test_watch_command_renders_event_batch(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

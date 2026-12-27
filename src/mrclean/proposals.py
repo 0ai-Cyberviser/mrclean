@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from .config import MrCleanConfig
 from .dispatch import DispatchCandidate
-from .models import ChatMessage, CompletionResponse, CompletionRequest, ModelClient, StubModelClient, build_model_client
+from .models import ChatMessage, CompletionRequest, ModelClient, build_model_client
 from .prompts import MR_CLEAN_PROPOSAL_PROMPT
 from .runner import RunSession
 

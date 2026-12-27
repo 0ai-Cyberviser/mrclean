@@ -4,10 +4,9 @@ from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
-from typing import Any
 
 from .config import MrCleanConfig
-from .materialize import MaterializedEdit, MaterializedIntent
+from .materialize import MaterializedIntent
 from .models import ChatMessage, CompletionRequest, ModelClient, build_model_client
 from .prompts import MR_CLEAN_DRAFT_PROMPT
 
