@@ -108,6 +108,20 @@ PYTHONPATH=src python -m mrclean apply my-write-enabled.toml \
 
 `scan` requires GitHub CLI authentication via `gh auth login` or an existing authenticated `gh` session.
 
+## Development & CI
+
+```bash
+python -m pip install -e .
+python -m pip install pytest ruff
+
+ruff check --select E4,E7,E9,F .   # lint
+pytest -q                          # tests
+```
+
+`.github/workflows/ci.yml` runs lint, the test suite, and a CLI smoke test
+(`mrclean --help` and `mrclean validate mrclean.toml.example`) on Python 3.11–3.13
+for every push to `main` and every pull request.
+
 ## AI model providers
 
 MrClean supports multiple AI model providers for generating cleanup plans and edit proposals.
